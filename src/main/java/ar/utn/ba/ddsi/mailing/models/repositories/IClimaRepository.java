@@ -8,7 +8,6 @@ public interface IClimaRepository {
     Clima save(Clima clima);
     List<Clima> findAll();
     Optional<Clima> findById(Long id);
-    Optional<Clima> findByCiudad(String ciudad);
-    List<Clima> findByProcesado(boolean procesado);
+    Optional<Clima> findUltimo();
     void delete(Clima clima);
-} 
+}

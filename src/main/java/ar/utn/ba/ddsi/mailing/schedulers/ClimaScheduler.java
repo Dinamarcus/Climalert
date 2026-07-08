@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class ClimaScheduler {
     private static final Logger logger = LoggerFactory.getLogger(ClimaScheduler.class);
-    private final IClimaService  climaService;
+    private final IClimaService climaService;
 
     public ClimaScheduler(IClimaService climaService) {
         this.climaService = climaService;
@@ -17,9 +17,9 @@ public class ClimaScheduler {
 
     @Scheduled(fixedRate = 300000) // 300000 ms = 5 minutos
     public void actualizarClima() {
-        climaService.actualizarClimaCiudades()
+        climaService.actualizarClima()
             .doOnSuccess(v -> logger.info("Actualización de clima completada"))
             .doOnError(e -> logger.error("Error en la actualización de clima: {}", e.getMessage()))
             .subscribe();
     }
-} 
+}
